@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Pizza Mons — Pizzeria & Trattoria à Mons</title>
+  <meta name="description" content="La Pizza Mons : pizzas napolitaines, pâtes fraîches, panuozzos et plus. Commandez en ligne et dégustez chez vous." />
+  <link rel="icon" href="images/logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <a href="#accueil" class="brand">
+        <img src="images/logo.webp" alt="Logo La Pizza Mons" class="brand__logo" />
+        <span class="brand__name">La Pizza <span>Mons</span></span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#accueil" class="nav__link">Accueil</a>
+        <a href="#menu" class="nav__link">Menu</a>
+        <a href="#avis" class="nav__link">Avis</a>
+        <a href="#contact" class="nav__link">Contact</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="cart-btn" id="openCart" aria-label="Ouvrir le panier">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          <span class="cart-btn__count" id="cartCount">0</span>
+        </button>
+        <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="accueil">
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <p class="hero__eyebrow">Pizzeria · Trattoria · Mons</p>
+      <h1 class="hero__title">Commandez en ligne,<br><span>dégustez chez vous</span></h1>
+      <p class="hero__text">Des pizzas napolitaines au feu de bois, des pâtes fraîches et nos fameux panuozzos. Faits maison, avec passion.</p>
+      <div class="hero__cta">
+        <a href="#menu" class="btn btn--primary">Voir le menu</a>
+        <a href="#contact" class="btn btn--ghost">Nous trouver</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROMO BANNER ============ -->
+  <section class="promo">
+    <div class="promo__inner">
+      <img src="images/Ne manquez pas nos promotions !.webp" alt="Nos promotions" class="promo__img" />
+      <div class="promo__text">
+        <h2>Ne manquez pas nos promotions !</h2>
+        <p>1 pizza achetée = 1 boisson offerte du lundi au mercredi. Profitez-en pour découvrir nos nouveautés.</p>
+        <a href="#menu" class="btn btn--primary">J'en profite</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MENU ============ -->
+  <section class="menu" id="menu">
+    <div class="section-head">
+      <p class="section-head__eyebrow">Notre carte</p>
+      <h2 class="section-head__title">Le Menu</h2>
+      <p class="section-head__sub">Ajoutez vos plats préférés au panier, choisissez la quantité et commandez.</p>
+    </div>
+
+    <div class="filters" id="filters"><!-- boutons de catégories injectés en JS --></div>
+
+    <div class="menu__grid" id="menuGrid"><!-- cartes plats injectées en JS --></div>
+  </section>
+
+  <!-- ============ AVIS ============ -->
+  <section class="reviews" id="avis">
+    <div class="section-head">
+      <p class="section-head__eyebrow">Ils nous ont goûtés</p>
+      <h2 class="section-head__title">Avis des clients</h2>
+      <p class="section-head__sub" id="reviewsSummary"></p>
+    </div>
+
+    <div class="reviews__grid" id="reviewsGrid"><!-- avis injectés en JS --></div>
+
+    <div class="review-form-wrap">
+      <h3>Laissez votre avis</h3>
+      <form class="review-form" id="reviewForm">
+        <div class="field">
+          <label for="rvName">Votre nom</label>
+          <input type="text" id="rvName" required placeholder="Ex : Jean D." />
+        </div>
+        <div class="field">
+          <label>Votre note</label>
+          <div class="stars-input" id="starsInput" role="radiogroup" aria-label="Note">
+            <button type="button" data-val="1" aria-label="1 étoile">★</button>
+            <button type="button" data-val="2" aria-label="2 étoiles">★</button>
+            <button type="button" data-val="3" aria-label="3 étoiles">★</button>
+            <button type="button" data-val="4" aria-label="4 étoiles">★</button>
+            <button type="button" data-val="5" aria-label="5 étoiles">★</button>
+          </div>
+        </div>
+        <div class="field field--full">
+          <label for="rvText">Votre commentaire</label>
+          <textarea id="rvText" rows="3" required placeholder="Partagez votre expérience…"></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary">Publier mon avis</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT / FOOTER ============ -->
+  <footer class="footer" id="contact">
+    <div class="footer__grid">
+      <div>
+        <div class="brand brand--footer">
+          <img src="images/logo.webp" alt="Logo" class="brand__logo" />
+          <span class="brand__name">La Pizza <span>Mons</span></span>
+        </div>
+        <p class="footer__about">Pizzeria artisanale au cœur de Mons. Produits frais, recettes italiennes authentiques.</p>
+      </div>
+      <div>
+        <h4>Horaires</h4>
+        <ul class="footer__list">
+          <li>Lun – Jeu : 11h30 – 22h00</li>
+          <li>Ven – Sam : 11h30 – 23h00</li>
+          <li>Dimanche : 17h00 – 22h00</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer__list">
+          <li>📍 Grand Place, 7000 Mons</li>
+          <li>📞 065 00 00 00</li>
+          <li>✉️ contact@lapizzamons.be</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© <span id="year"></span> La Pizza Mons — Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <!-- ============ PANIER (DRAWER) ============ -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart" id="cart" aria-label="Panier">
+    <div class="cart__head">
+      <h3>Votre commande</h3>
+      <button class="cart__close" id="closeCart" aria-label="Fermer">✕</button>
+    </div>
+
+    <div class="cart__body" id="cartBody"><!-- lignes panier en JS --></div>
+
+    <div class="cart__empty" id="cartEmpty">
+      <p>🛒</p>
+      <p>Votre panier est vide.</p>
+      <button class="btn btn--ghost" id="emptyShop">Voir le menu</button>
+    </div>
+
+    <div class="cart__foot" id="cartFoot">
+      <div class="cart__total">
+        <span>Total</span>
+        <strong id="cartTotal">0,00 €</strong>
+      </div>
+      <button class="btn btn--primary btn--block" id="checkoutBtn">Commander</button>
+    </div>
+  </aside>
+
+  <!-- ============ MODAL COMMANDE ============ -->
+  <div class="modal" id="orderModal">
+    <div class="modal__box">
+      <button class="modal__close" id="closeOrder" aria-label="Fermer">✕</button>
+      <h3 class="modal__title">Finaliser la commande</h3>
+
+      <form id="orderForm" class="order-form">
+        <div class="field">
+          <label for="ocName">Nom complet</label>
+          <input type="text" id="ocName" required />
+        </div>
+        <div class="field">
+          <label for="ocPhone">Téléphone</label>
+          <input type="tel" id="ocPhone" required />
+        </div>
+        <div class="field field--full">
+          <label>Mode de réception</label>
+          <div class="radio-row">
+            <label class="radio"><input type="radio" name="mode" value="Livraison" checked /> Livraison</label>
+            <label class="radio"><input type="radio" name="mode" value="À emporter" /> À emporter</label>
+          </div>
+        </div>
+        <div class="field field--full" id="addrField">
+          <label for="ocAddr">Adresse de livraison</label>
+          <input type="text" id="ocAddr" placeholder="Rue, numéro, code postal" />
+        </div>
+        <div class="field field--full">
+          <label for="ocNote">Remarque (facultatif)</label>
+          <textarea id="ocNote" rows="2" placeholder="Allergies, sonnette, etc."></textarea>
+        </div>
+
+        <div class="order-summary" id="orderSummary"></div>
+
+        <button type="submit" class="btn btn--primary btn--block">Confirmer ma commande</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ TOAST ============ -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
